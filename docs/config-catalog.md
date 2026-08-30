@@ -1394,6 +1394,61 @@ export type Config = Readonly<Record<string, never>>
 
 Source: [`packages/llm/llm-retry/src/index.ts:24`](../packages/llm/llm-retry/src/index.ts)
 
+<a id="deepseek-aidsh-llm-vmlx"></a>
+
+## `@deepseek-ai/dsh-llm-vmlx`
+
+Requires: `llm`
+
+```ts config-catalog
+/**
+ * Plugin config, validated by the same-named schemastery schema and doubling
+ * as the `llm-vmlx` settings-section shape. Every field is optional in yml: a
+ * missing API key leaves the request unauthenticated (vMLX serves without one
+ * unless started with `--api-key`), omitted thinking uses the model
+ * template's default, and the endpoint defaults to a local server on port
+ * 8000.
+ */
+export interface Config {
+  /** Optional credential reference (environment-variable name) resolved per request; unset sends no Authorization header. */
+  apiKeyEnv?: string
+  /** Endpoint base including the `/v1` prefix; falls back to $VMLX_BASE_URL from a trusted environment layer, then `http://127.0.0.1:8000/v1`. */
+  baseURL?: string
+  /** Deployment thinking policy; `disabled` limits every conversation request to `off`. */
+  thinking?: 'enabled' | 'disabled'
+  /** Default thinking effort; `off` disables thinking per request. */
+  reasoningEffort?: 'off' | 'low' | 'high' | 'max'
+  /** Default per-request output cap (default 4,096, matching the vMLX server fallback); a model's own cap and explicit request values win. */
+  maxTokens?: number
+  /** Positive context capacity used when the selected model has no exact value (default 8,192). */
+  defaultContextWindow?: number
+  /** Advisory models shown by discovery consumers; defaults to the `local` id vMLX serves out of the box. */
+  models?: VmlxCatalogModel[]
+  /** Maximum provider idle time while one stream read is outstanding (default five minutes). */
+  streamIdleTimeoutMs?: number
+  /** Provider-owned model-request retry policy; omission uses normal mode with five retries. */
+  retryPolicy?: RetryPolicyConfig
+}
+
+/** One optional model entry advertised by the vMLX adapter. */
+export interface VmlxCatalogModel {
+  /** Wire model id accepted by the configured endpoint. */
+  id: string
+  /** Selector label; defaults to {@link id}. */
+  name?: string
+  /** Optional selector detail for deployments with similar model variants. */
+  description?: string
+  /** Known combined request/response context capacity; omitted when deployment metadata is unavailable. */
+  contextWindow?: number
+  /** Per-request output cap for this model; omission falls back to the connection's {@link VmlxConnectionOptions.maxTokens}. */
+  maxTokens?: number
+}
+```
+
+Depends on: [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts)
+
+Source: [`packages/llm/llm-vmlx/src/index.ts:77`](../packages/llm/llm-vmlx/src/index.ts)
+
 <a id="deepseek-aidsh-lsp-stdio"></a>
 
 ## `@deepseek-ai/dsh-lsp-stdio`
