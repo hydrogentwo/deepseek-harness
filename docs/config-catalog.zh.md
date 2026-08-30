@@ -2509,6 +2509,41 @@ export interface Config {
 
 来源：[`packages/subagent/subagent-fork-in-process/src/index.ts:31`](../packages/subagent/subagent-fork-in-process/src/index.ts)
 
+<a id="deepseek-aidsh-subagent-openhands"></a>
+
+## `@deepseek-ai/dsh-subagent-openhands`
+
+需要：`subagents` · `subprocess`
+
+```ts config-catalog
+/** Deployment-owned command, model, environment, and process-release settings. */
+export interface Config {
+  /** Provider name on `ctx.subagents` (default `openhands`). */
+  providerName?: string
+  /**
+   * Executable for the official OpenHands CLI, resolved against the child
+   * environment's `PATH` (default `openhands`).
+   */
+  command?: string
+  /**
+   * LiteLLM model slug fixed for this instance, applied through the CLI's
+   * documented environment override mode; omitted to preserve the OpenHands
+   * settings file.
+   */
+  model?: string
+  /**
+   * Explicit environment entries layered over the subprocess seam's
+   * credential-scrubbed parent environment — including the child's own
+   * `LLM_API_KEY` and `LLM_BASE_URL` when `model` overrides stored settings.
+   */
+  env?: Record<string, string>
+  /** Grace in milliseconds for CLI process-tree termination. */
+  disposeGraceMs?: number
+}
+```
+
+来源：[`packages/subagent/subagent-openhands/src/index.ts:37`](../packages/subagent/subagent-openhands/src/index.ts)
+
 <a id="deepseek-aidsh-subagent-spawn-in-process"></a>
 
 ## `@deepseek-ai/dsh-subagent-spawn-in-process`
