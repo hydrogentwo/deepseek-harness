@@ -348,6 +348,8 @@
       "@deepseek-ai/dsh-llm-replay/invariant": ["./packages/test-support/llm-replay/src/invariant.ts"],
       "@deepseek-ai/dsh-llm-retry": ["./packages/llm/llm-retry/src"],
       "@deepseek-ai/dsh-llm-retry/invariant": ["./packages/llm/llm-retry/src/invariant.ts"],
+      "@deepseek-ai/dsh-llm-vmlx": ["./packages/llm/llm-vmlx/src"],
+      "@deepseek-ai/dsh-llm-vmlx/invariant": ["./packages/llm/llm-vmlx/src/invariant.ts"],
       "@deepseek-ai/dsh-loader-smoke": ["./packages/test-support/loader-smoke/src"],
       "@deepseek-ai/dsh-loader-smoke/invariant": ["./packages/test-support/loader-smoke/src/invariant.ts"],
       "@deepseek-ai/dsh-lsp": ["./packages/lsp/lsp/src"],
