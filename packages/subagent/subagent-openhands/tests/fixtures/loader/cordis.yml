@@ -1,0 +1,67 @@
+# Test-only composition of the Bundle-supplied default and two named OpenHands instances.
+# The owning e2e applies the package's real patch and never invokes the model or OpenHands.
+- id: fixture
+  name: './fixture.ts'
+
+- id: subagent
+  name: '@deepseek-ai/dsh-subagent'
+
+- id: subprocess
+  name: '@deepseek-ai/dsh-subprocess-local'
+
+- id: subagent-openhands-primary
+  name: '@deepseek-ai/dsh-subagent-openhands'
+  config:
+    providerName: openhands-primary
+    model: openrouter/deepseek/deepseek-chat
+
+- id: subagent-openhands-secondary
+  name: '@deepseek-ai/dsh-subagent-openhands'
+  config:
+    providerName: openhands-secondary
+    command: uvx-openhands
+    env:
+      LLM_API_KEY: sk-loader-composition
+
+- id: tool-subagent-openhands
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: openhands
+    toolName: subagent_openhands
+    backgroundMode: one-shot
+    maxDepth: 'provider-managed'
+
+- id: tool-subagent-openhands-primary
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: openhands-primary
+    toolName: subagent_openhands_primary
+    backgroundMode: one-shot
+    maxDepth: 'provider-managed'
+
+- id: tool-subagent-openhands-secondary
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: openhands-secondary
+    toolName: subagent_openhands_secondary
+    backgroundMode: one-shot
+    maxDepth: 'provider-managed'
+
+- id: agent-spine
+  name: '@deepseek-ai/dsh-agent-spine-demo'
+  config:
+    agents:
+      - id: main
+        provider: mock
+        model: mock-delegate
+        cwd: !!js process.cwd()
+    persona: 'This composition test must not start a model turn.'
+    workspaceContext: false
+
+- id: persistence
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: './.sessions'
+
+- id: checkpoint-policy
+  name: '@deepseek-ai/dsh-session-checkpoint-policy'

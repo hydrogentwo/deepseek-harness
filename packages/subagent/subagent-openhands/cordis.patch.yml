@@ -1,0 +1,5 @@
+# Optional Profile Bundle: register the OpenHands provider on the Host plane only.
+# Agent Presets grant the model-facing tool independently.
+- insert:
+    - id: subagent-openhands
+      name: '@deepseek-ai/dsh-subagent-openhands'
